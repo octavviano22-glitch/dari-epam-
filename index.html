@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maafin Aku Ya ❤️</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+      color:white;
+      position:relative;
+    }
+
+    .container{
+      width:90%;
+      max-width:430px;
+      padding:30px;
+      border-radius:25px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      text-align:center;
+      box-shadow:0 0 35px rgba(0,0,0,0.5);
+      animation:muncul 1s ease;
+      z-index:2;
+    }
+
+    @keyframes muncul{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .emoji{
+      font-size:75px;
+      animation:gerak 2s infinite;
+    }
+
+    @keyframes gerak{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+      100%{transform:translateY(0);}
+    }
+
+    h1{
+      margin-top:15px;
+      font-size:33px;
+    }
+
+    .text{
+      margin-top:20px;
+      font-size:16px;
+      line-height:1.8;
+      color:#e2e8f0;
+    }
+
+    .btn{
+      margin-top:25px;
+      padding:14px 28px;
+      border:none;
+      border-radius:15px;
+      background: linear-gradient(90deg,#fb7185,#ec4899);
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 20px rgba(255,255,255,0.4);
+    }
+
+    .hidden{
+      display:none;
+      margin-top:20px;
+      font-size:18px;
+      animation:fade 1s ease;
+      color:#fff;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    .music{
+      margin-top:25px;
+      padding:12px;
+      border-radius:15px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    audio{
+      width:100%;
+      margin-top:10px;
+    }
+
+    .love{
+      position:absolute;
+      color:white;
+      animation:naik 6s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes naik{
+      0%{
+        transform:translateY(100vh) scale(1);
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120px) scale(1.6);
+        opacity:0;
+      }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="emoji">🥺</div>
+
+    <h1>Maafin Aku Ya</h1>
+
+    <div class="text">
+
+      Aku tahu aku udah bikin kamu kecewa...<br><br>
+
+      Aku nyesel banget atas semua kesalahanku.<br><br>
+
+      Jujur, kamu itu cewe yang paling aku suka ❤️<br><br>
+
+      Aku cuma berharap kamu masih mau kasih aku kesempatan lagi...
+
+    </div>
+
+    <button class="btn" onclick="bukaPesan()">
+      Klik Disini 💌
+    </button>
+
+    <div class="hidden" id="pesan">
+
+      Aku gak mau kehilangan kamu 🥺❤️<br>
+      Tolong maafin aku ya...
+
+    </div>
+
+    <div class="music">
+
+      <h3>🎸 Intro Gitar</h3>
+
+      <audio controls autoplay loop>
+        <source src="https://files.catbox.moe/duwugm.mp3" type="audio/mpeg">
+      </audio>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function bukaPesan(){
+      document.getElementById("pesan").style.display = "block";
+    }
+
+    function buatLove(){
+
+      const love = document.createElement("div");
+
+      love.classList.add("love");
+
+      love.innerHTML = "💖";
+
+      love.style.left = Math.random() * 100 + "vw";
+
+      love.style.fontSize = Math.random() * 20 + 20 + "px";
+
+      document.body.appendChild(love);
+
+      setTimeout(() => {
+        love.remove();
+      },6000);
+
+    }
+
+    setInterval(buatLove,300);
+
+  </script>
+
+</body>
+</html>
